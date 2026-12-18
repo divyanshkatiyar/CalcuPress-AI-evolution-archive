@@ -116,6 +116,9 @@ footer{border-top:1px solid var(--line);padding:30px 0 45px;color:var(--muted);f
   .final p{color:#1f2937}
 }
 </style>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#0f172a">
+<link rel="apple-touch-icon" href="./icon-192.png">
 </head>
 <body>
 <header class="hero">
@@ -712,5 +715,13 @@ footer{border-top:1px solid var(--line);padding:30px 0 45px;color:var(--muted);f
  document.getElementById('printBtn').addEventListener('click',()=>window.print());
 })();
 </script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js');
+    });
+  }
+</script>
+
 </body>
 </html>
