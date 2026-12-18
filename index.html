@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An offline, interactive technical archive documenting TinyGPT's evolution from V3 to the final archived V15.5.6 release.">
+<title>TinyGPT — Technical Evolution Archive</title>
+<style>
+:root{--bg:#07101e;--panel:#0d1a2d;--panel2:#111f35;--line:#263650;--text:#eef3ff;--muted:#9dadc7;--teal:#64d9c1;--blue:#7eabff;--violet:#b49aff;--gold:#eab978;--red:#e6a3a3;--radius:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 75% 0%,#172849 0%,transparent 42%),var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#c9d9ff;font-size:.92em;overflow-wrap:anywhere}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header.hero{padding:58px 0 36px;border-bottom:1px solid var(--line)}
+.kicker{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);font-weight:800}
+h1{font-size:clamp(2.3rem,5vw,4.4rem);line-height:1.05;letter-spacing:-.045em;margin:12px 0 16px}
+.hero p{max-width:760px;color:var(--muted);font-size:1.1rem;margin:0}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.pill{border:1px solid #344968;border-radius:999px;padding:6px 12px;color:#c9d7ed;font-size:.82rem;background:#0b182a}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 0}
+.stat{padding:16px;border-radius:14px;border:1px solid var(--line);background:rgba(13,26,45,.84)}
+.stat b{display:block;font-size:1.55rem;line-height:1.2;color:var(--text)}
+.stat span{font-size:.82rem;color:var(--muted)}
+nav{position:sticky;top:0;z-index:30;background:rgba(7,16,30,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.navinner{display:flex;gap:18px;align-items:center;overflow:auto;padding:12px 0;white-space:nowrap}
+.navinner a{font-size:.86rem;color:#c3d2e9}
+main{padding:28px 0 80px}
+section{margin:0 0 48px;scroll-margin-top:76px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:18px}
+h2{font-size:1.75rem;line-height:1.2;letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--muted);margin:0;max-width:760px}
+.panel{border:1px solid var(--line);background:linear-gradient(145deg,rgba(17,31,53,.95),rgba(11,23,40,.94));border-radius:var(--radius);padding:22px}
+.grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.callout{padding:18px;border-left:3px solid var(--teal);background:#10243a;border-radius:12px;color:#dce8fa}
+.callout strong{color:var(--teal)}
+.era-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.era{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;min-height:156px}
+.era .num{font-size:.76rem;color:var(--teal);font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.era b{display:block;margin:9px 0 5px;font-size:1rem}
+.era p{color:var(--muted);font-size:.86rem;margin:0}
+.chart-wrap{padding:15px 12px 8px;background:#091626;border:1px solid #263650;border-radius:14px;overflow:hidden}
+.chart-wrap svg{width:100%;height:auto;display:block}
+.chart-caption{color:var(--muted);font-size:.82rem;margin:10px 3px 0}
+.arch-table{width:100%;border-collapse:collapse;font-size:.91rem}
+.arch-table th,.arch-table td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.arch-table th{color:#9fb1cc;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
+.arch-table td:first-child{font-weight:700;color:#d9e6fa;white-space:nowrap}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 20px}
+input,select,button{font:inherit}
+input[type=search],select{background:#0b192b;color:var(--text);border:1px solid #344968;border-radius:11px;padding:10px 13px;min-height:43px}
+input[type=search]{flex:1;min-width:220px}
+.btn{border:1px solid #3b5274;background:#152842;color:#eaf1ff;border-radius:11px;padding:9px 13px;cursor:pointer}
+.btn:hover{background:#203858}
+.release-list{display:grid;gap:12px}
+.release{border:1px solid var(--line);background:linear-gradient(145deg,#0e1c30,#0a1728);border-radius:16px;padding:18px 20px;transition:border-color .2s}
+.release:hover{border-color:#53749b}
+.release-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.vmark{display:inline-block;font-weight:850;font-size:1.05rem;color:#061521;background:var(--teal);padding:3px 10px;border-radius:8px;margin-right:9px}
+.tag{color:#c4d6f2;font-size:.82rem}
+.era-label{font-size:.75rem;color:var(--muted);border:1px solid #334762;border-radius:999px;padding:3px 9px}
+.release h3{font-size:1.1rem;margin:12px 0 5px}
+.summary{margin:0;color:#bac9de}
+.spec-line{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:13px 0 0;color:var(--muted);font-size:.83rem}
+.spec-line strong{color:#d6e2f5;font-weight:600}
+.param-pill{border-radius:999px;background:#142b42;color:#8fe4d4;padding:3px 9px}
+details{margin-top:14px;border-top:1px solid #243650;padding-top:11px}
+summary{cursor:pointer;color:var(--teal);font-weight:700;list-style-position:inside}
+.detail-body{padding:8px 0 0}
+.detail-body h4{font-size:.95rem;margin:9px 0 5px}
+.detail-body ul{margin:7px 0 14px;padding-left:22px;color:#c9d5e7}
+.detail-body li{margin:7px 0}
+.delta{background:#11263a;border:1px solid #28445a;border-radius:12px;padding:12px 15px;margin:12px 0}
+.delta b{color:var(--gold);font-size:.86rem}
+.delta p{margin:3px 0 0;color:#d6e2f4}
+.source-line{font-size:.82rem;color:var(--muted);margin:14px 0 0}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.feature{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.feature h3{margin:0 0 7px;font-size:1rem}
+.feature p{margin:0;color:var(--muted);font-size:.9rem}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tstep{padding:14px;border-radius:12px;border:1px solid var(--line);background:#0c1a2d}
+.tstep b{color:var(--teal);display:block;font-size:.84rem;margin-bottom:5px}
+.tstep span{font-size:.89rem;color:#d2deef}
+.glossary{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.term{padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.term b{display:block;color:var(--gold);margin-bottom:3px}
+.term span{color:var(--muted);font-size:.9rem}
+.archive-columns{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.archive-columns ul{padding-left:19px;color:#c8d5e8}
+.archive-columns li{margin:5px 0;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:30px 0 45px;color:var(--muted);font-size:.9rem}
+.final{text-align:center;padding:38px 20px;background:linear-gradient(145deg,#12263d,#101b30);border:1px solid #344a68;border-radius:22px}
+.final h2{font-size:2rem;letter-spacing:.04em}
+.final p{max-width:720px;margin:12px auto;color:#bac9de}
+.endlabel{display:inline-block;margin-top:12px;padding:7px 13px;border-radius:999px;border:1px solid #57708f;color:#c9d7ea;font-size:.77rem;letter-spacing:.14em}
+.empty{display:none;text-align:center;padding:28px;color:var(--muted);border:1px dashed #3b4e6c;border-radius:14px}
+@media(max-width:900px){.era-grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.timeline{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.wrap{padding:0 15px}header.hero{padding-top:38px}.section-head{display:block}.era-grid,.feature-grid,.glossary,.archive-columns,.timeline{grid-template-columns:1fr}.arch-table{font-size:.8rem}.arch-table th,.arch-table td{padding:8px 7px}.arch-table td:first-child{white-space:normal}.spec-line strong{width:100%}}
+@media print{
+  :root{--bg:#fff;--panel:#fff;--panel2:#fff;--line:#cbd5e1;--text:#111827;--muted:#475569}
+  body{background:#fff!important;color:#111827;font-size:10pt}
+  nav,.controls,.btn{display:none!important}
+  header.hero{padding:18px 0;border-bottom:2px solid #cbd5e1}
+  .wrap{max-width:none;padding:0 12px}
+  .panel,.release,.era,.feature,.term,.tstep{background:#fff!important;color:#111827;box-shadow:none;break-inside:avoid}
+  .summary,.sub,.era p,.feature p,.term span,.detail-body ul,.source-line,.release h3,.release p{color:#1f2937}
+  .release details{display:block}
+  .release details>summary{display:none}
+  .release details>.detail-body{display:block}
+  .release{break-inside:avoid}
+  section{break-inside:auto;margin-bottom:24px}
+  a{color:#111827}
+  .final{background:#fff;color:#111827}
+  .final p{color:#1f2937}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="wrap">
+<div class="kicker">Technical archive · Offline edition · 2026</div>
+<h1>TinyGPT<br><span style="color:var(--teal)">Evolution Report</span></h1>
+<p>A version-by-version technical record of TinyGPT, TinyML and the later CalcuPress AI application line — from the compact neural-chat foundation to the final archived V15.5.6 implementation.</p>
+<div class="hero-meta"><span class="pill">22 documented milestones</span><span class="pill">17 source files in supplied ZIP</span><span class="pill">Offline · Self-contained</span><span class="pill">End-of-life archive</span></div>
+<div class="stats">
+<div class="stat"><b>V3 → V15.5.6</b><span>Documented evolution range</span></div>
+<div class="stat"><b>8.50M</b><span>Peak parameter count · V14</span></div>
+<div class="stat"><b>7.36M</b><span>Final architecture · V15 family</span></div>
+<div class="stat"><b>4,096</b><span>Final vocabulary capacity</span></div>
+</div>
+</div>
+</header>
+<nav><div class="wrap navinner">
+<a href="#overview">Overview</a><a href="#architecture">Architecture</a><a href="#timeline">Version timeline</a><a href="#systems">Technical systems</a><a href="#glossary">Glossary</a><a href="#archive">Archive inventory</a><a href="#closing">EOL record</a>
+</div></nav>
+<main class="wrap">
+
+<section id="overview">
+<div class="section-head"><div><h2>01 · Evolution at a glance</h2><p class="sub">The project grew across five broad eras. Each era kept the useful work of the previous one and extended a different part of the system.</p></div></div>
+<div class="era-grid">
+<div class="era"><span class="num">Era 1 · V3–V5</span><b>Foundation</b><p>The model and first memory-aware / creative response refinements.</p></div><div class="era"><span class="num">Era 2 · V6–V10</span><b>Learning &amp; reasoning</b><p>Persistent teaching, local data ingestion, structured facts, graph reasoning and longer generation.</p></div><div class="era"><span class="num">Era 3 · V11–V13.2</span><b>Capacity &amp; mobile</b><p>A larger transformer, balanced training, tokenizer speed and Android storage reliability.</p></div><div class="era"><span class="num">Era 4 · V14–V14.1</span><b>Expanded transformer</b><p>A six-block, 4K-vocabulary architecture followed by a language-integrity layer.</p></div><div class="era"><span class="num">Era 5 · V15–V15.5.6</span><b>Adaptive chat</b><p>RoPE/RMSNorm/tied embeddings, explicit learning, relevance-aware chat, reliable persistence and CPU optimization.</p></div>
+</div>
+<div class="grid2" style="margin-top:16px">
+<div class="panel">
+<h3 style="margin-top:0">The central progression</h3>
+<div class="timeline">
+<div class="tstep"><b>01 · Neural core</b><span>Embeddings, causal attention, feed-forward processing, backpropagation and Adam.</span></div>
+<div class="tstep"><b>02 · Learning layer</b><span>Teaching records, saved facts, local datasets, structured relationships and graph retrieval.</span></div>
+<div class="tstep"><b>03 · Capacity & mobile</b><span>Wider/deeper transformer, balanced corpora, faster BPE and resilient Android storage.</span></div>
+<div class="tstep"><b>04 · Adaptive application</b><span>RoPE, RMSNorm, tied embeddings, explicit learning, relevance and interface controls.</span></div>
+</div>
+</div>
+<div class="panel">
+<h3 style="margin-top:0">Project identity</h3>
+<p class="sub">The source family begins under the TinyGPT name. TinyML appears as the wider local-model identity, while later application files use the CalcuPress AI name. The underlying lineage documented here is continuous: the neural model, its tokenizer, local knowledge, training records and conversational application evolve together.</p>
+<div class="callout" style="margin-top:15px"><strong>Archive principle</strong><br>Preserve the released work as a historical record. The report describes the completed lineage; it is not a development plan.</div>
+</div>
+</div>
+</section>
+
+<section id="architecture">
+<div class="section-head"><div><h2>02 · Model capacity and architecture</h2><p class="sub">Parameter growth is shown by architecture era. The later reduction from V14 to V15 accompanies a design change: RoPE, RMSNorm and tied input/output embeddings.</p></div></div>
+<div class="panel">
+<div class="chart-wrap"><svg viewBox="0 0 900 290" role="img" aria-label="Parameter count by architecture era"><line x1="170" y1="24" x2="170" y2="260" stroke="#35455f" stroke-width="1"/><text x="12" y="67" fill="#a9b7cf" font-size="16">V3–V10</text><rect x="170" y="50" width="35.7" height="28" rx="8" fill="url(#g0)"/><text x="215.7" y="69" fill="#f1f5ff" font-size="15" font-weight="700">506,208</text><text x="12" y="125" fill="#a9b7cf" font-size="16">V11–V13.2</text><rect x="170" y="108" width="135.6" height="28" rx="8" fill="url(#g1)"/><text x="315.6" y="127" fill="#f1f5ff" font-size="15" font-weight="700">1,921,408</text><text x="12" y="183" fill="#a9b7cf" font-size="16">V14–V14.1</text><rect x="170" y="166" width="600.0" height="28" rx="8" fill="url(#g2)"/><text x="780.0" y="185" fill="#f1f5ff" font-size="15" font-weight="700">8,501,760</text><text x="12" y="241" fill="#a9b7cf" font-size="16">V15–V15.5.6</text><rect x="170" y="224" width="519.3" height="28" rx="8" fill="url(#g3)"/><text x="699.3" y="243" fill="#f1f5ff" font-size="15" font-weight="700">7,358,208</text><defs><linearGradient id="g0" x1="0" x2="1"><stop offset="0" stop-color="#66d9c2" stop-opacity=".55"/><stop offset="1" stop-color="#66d9c2"/></linearGradient><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#77a8ff" stop-opacity=".55"/><stop offset="1" stop-color="#77a8ff"/></linearGradient><linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#a78bfa" stop-opacity=".55"/><stop offset="1" stop-color="#a78bfa"/></linearGradient><linearGradient id="g3" x1="0" x2="1"><stop offset="0" stop-color="#f2b36d" stop-opacity=".55"/><stop offset="1" stop-color="#f2b36d"/></linearGradient></defs></svg></div>
+<p class="chart-caption">Parameter counts are taken from the archived model configurations and parameter-name layouts. V3–V10 share the compact baseline; V11–V13.2 share the two-block architecture; V14 expands to six blocks; V15 keeps six blocks with a different parameterization.</p>
+</div>
+<div class="panel" style="margin-top:15px;overflow-x:auto">
+<h3 style="margin-top:0">Architecture checkpoints</h3>
+<table class="arch-table">
+<thead><tr><th>Family</th><th>Blocks</th><th>Embedding</th><th>Heads</th><th>Feed-forward</th><th>Context</th><th>Vocab</th><th>Parameters</th></tr></thead>
+<tbody>
+<tr><td>V3–V10</td><td>1</td><td>96</td><td>1 attention path</td><td>256</td><td>256</td><td>2,048</td><td>506,208</td></tr>
+<tr><td>V11–V13.2</td><td>2</td><td>192</td><td>2</td><td>1,024</td><td>256</td><td>2,048</td><td>1,921,408</td></tr>
+<tr><td>V14–V14.1</td><td>6</td><td>256</td><td>2</td><td>1,536</td><td>384</td><td>4,096</td><td>8,501,760</td></tr>
+<tr><td>V15–V15.5.6</td><td>6</td><td>256</td><td>2</td><td>1,536</td><td>384</td><td>4,096 capacity</td><td>7,358,208</td></tr>
+</tbody>
+</table>
+</div>
+<div class="grid2" style="margin-top:15px">
+<div class="panel">
+<h3 style="margin-top:0">V14 → V15: why the count changes</h3>
+<p class="sub">V14 uses the six-block expanded transformer with learned positional embeddings and a separate output projection. V15 replaces the positional table with RoPE and ties the output projection to the token embedding matrix, while introducing RMSNorm. These choices reduce duplicated parameters without reducing the six-block dimensions.</p>
+<div class="callout" style="margin-top:14px"><strong>V14</strong> · 8,501,760 parameters<br><strong>V15</strong> · 7,358,208 parameters<br><span style="color:var(--muted)">The defining change is a redesign of representation and parameter sharing, not a return to the earlier two-block model.</span></div>
+</div>
+<div class="panel">
+<h3 style="margin-top:0">Architecture landmarks</h3>
+<ul class="sub" style="padding-left:20px">
+<li>V3–V10: compact, single-block baseline.</li>
+<li>V11: two blocks, two heads and wider embeddings.</li>
+<li>V12–V13: architecture held steady while training and mobile operations were refined.</li>
+<li>V14: six blocks, larger hidden width, 384-token block and 4K vocabulary.</li>
+<li>V15: RoPE + RMSNorm + tied embeddings, with the six-block scale retained.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="timeline">
+<div class="section-head"><div><h2>03 · Interactive version timeline</h2><p class="sub">Search releases, filter by era, and expand any version to see what it contributed beyond the previous release.</p></div></div>
+<div class="controls">
+<input id="search" type="search" placeholder="Search a version, feature, or source file…" aria-label="Search release history">
+<select id="eraFilter" aria-label="Filter by era"><option value="">All eras</option><option value="Foundation">Foundation</option><option value="Learning &amp; reasoning">Learning &amp; reasoning</option><option value="Capacity &amp; mobile">Capacity &amp; mobile</option><option value="Expanded transformer">Expanded transformer</option><option value="Adaptive chat">Adaptive chat</option></select>
+<button class="btn" id="expandAll" type="button">Expand all</button>
+<button class="btn" id="collapseAll" type="button">Collapse all</button>
+<button class="btn" id="printBtn" type="button">Print / Save PDF</button>
+</div>
+<div class="release-list" id="releaseList">
+<article class="release" data-era="Foundation" data-version="v3" data-search="v3 neural baseline the first archived tinygpt baseline: a compact gpt-style language model implemented with numpy and a local conversational loop. token and positional embeddings, causal self-attention, a feed-forward network, residual connections and layer normalization. manual forward/backward passes, cross-entropy training and an adam optimizer. persistent model checkpoint, training examples, personality profile and a local knowledge store. neural response generation connected to conversational routing, teaching records and safe arithmetic support. tinygpt_chatbot_v3.py">
+  <div class="release-top">
+    <div><span class="vmark">V3</span><span class="tag">Neural baseline</span></div>
+    <span class="era-label">Foundation</span>
+  </div>
+  <h3>The first archived TinyGPT baseline</h3>
+  <p class="summary">The first archived TinyGPT baseline: a compact GPT-style language model implemented with NumPy and a local conversational loop.</p>
+  <div class="spec-line"><span>Architecture</span><strong>1 block · d=96 · FF=256 · BPE 2,048 · context 256</strong><span class="param-pill">506,208 parameters</span></div>
+  <details>
+    <summary>Explore what changed in V3</summary>
+    <div class="detail-body">
+      <h4>What this release added</h4>
+      <ul><li>Token and positional embeddings, causal self-attention, a feed-forward network, residual connections and layer normalization.</li><li>Manual forward/backward passes, cross-entropy training and an Adam optimizer.</li><li>Persistent model checkpoint, training examples, personality profile and a local knowledge store.</li><li>Neural response generation connected to conversational routing, teaching records and safe arithmetic support.</li></ul>
+      <div class="delta"><b>What moved forward</b><p>Establishes the complete local neural-chat foundation: model, tokenizer, optimizer, saved state and a usable conversation loop.</p></div>
+      <p class="source-line"><b>Archived source:</b> <code>TinyGPT_Chatbot_v3.py</code></p>
+    </div>
+  </details>
+</article>
+
+<article class="release" data-era="Foundation" data-version="v4" data-search="v4 memory-aware routing v4 keeps the compact model footprint and improves how relevant stored information is selected and supplied to the neural response path. introduces a file-fingerprint helper for tracking local knowledge-file changes. adds a relevance-oriented learning-context path, so saved facts can be selected as context rather than treated as an undifferentiated data dump. refines knowledge loading, personal-memory answers, pending-knowledge training and response routing. retains the existing tokenizer/checkpoint family and compact neural dimensions. tinygpt_chatbot_v4.py">
+  <div class="release-top">
+    <div><span class="vmark">V4</span><span class="tag">Memory-aware routing</span></div>
+    <span class="era-label">Foundation</span>
+  </div>
+  <h3>Memory-aware routing</h3>
+  <p class="summary">V4 keeps the compact model footprint and improves how relevant stored information is selected and supplied to the neural response path.</p>
+  <div class="spec-line"><span>Architecture</span><strong>Same compact baseline · BPE 2,048 · context 256</strong><span class="param-pill">506,208 parameters</span></div>
+  <details>
+    <summary>Explore what changed in V4</summary>
+    <div class="detail-body">
+      <h4>What this release added</h4>
+      <ul><li>Introduces a file-fingerprint helper for tracking local knowledge-file changes.</li><li>Adds a relevance-oriented learning-context path, so saved facts can be selected as context rather than treated as an undifferentiated data dump.</li><li>Refines knowledge loading, personal-memory answers, pending-knowledge training and response routing.</li><li>Retains the existing tokenizer/checkpoint family and compact neural dimensions.</li></ul>
+      <div class="delta"><b>What moved forward</b><p>Moves the assistant from a basic neural chat loop toward retrieval-assisted conversation with more deliberate memory context.</p></div>
+      <p class="source-line"><b>Archived source:</b> <code>TinyGPT_Chatbot_v4.py</code></p>
+    </div>
+  </details>
+</article>
+
+<article class="release" data-era="Foundation" data-version="v5" data-search="v5 creative sampling v5 is a creative-response refinement built on the same compact architecture. raises the generation temperature from 0.72 to 0.88 to allow more sampling diversity. routes identity and persona questions through a deterministic persona response before neural sampling. upgrades the stored personality profile while preserving customized values. keeps the baseline model dimensions and saved model lineage. tinygpt_v5_creative.py">
+  <div class="release-top">
+    <div><span class="vmark">V5</span><span class="tag">Creative sampling</span></div>
+    <span class="era-label">Foundation</span>
+  </div>
+  <h3>Creative sampling</h3>
+  <p class="summary">V5 is a creative-response refinement built on the same compact architecture.</p>
+  <div class="spec-line"><span>Architecture</span><strong>Same compact baseline · temperature 0.88 · BPE 2,048</strong><span class="param-pill">506,208 parameters</span></div>
+  <details>
+    <summary>Explore what changed in V5</summary>
+    <div class="detail-body">
+      <h4>What this release added</h4>
+      <ul><li>Raises the generation temperature from 0.72 to 0.88 to allow more sampling diversity.</li><li>Routes identity and persona questions through a deterministic persona response before neural sampling.</li><li>Upgrades the stored personality profile while preserving customized values.</li><li>Keeps the baseline model dimensions and saved model lineage.</li></ul>
+      <div class="delta"><b>What moved forward</b><p>The emphasis shifts from only retrieving and answering to giving the conversational layer more expressive sampling while protecting stable identity replies.</p></div>
+      <p class="source-line"><b>Archived source:</b> <code>TinyGPT_v5_creative.py</code></p>
+    </div>
+  </details>
+</article>
+
+<article class="release" data-era="Learning &amp; reasoning" data-version="v6" data-search="v6 learning pipeline v6 expands how tinygpt receives information, records it and turns it into reusable local training material. adds explicit teaching and learning flows, including structured teach/learn records and clearer acknowledgements. adds ingestion for txt, json, jsonl and csv material from a local data directory. introduces pending raw-text training records and a manifest/fingerprint-based import path. adds personal-memory and knowledge summaries, correction/disagreement handling and stronger identity-role safeguards. adds integration self-tests and a local generation-latency benchmark. tinygpt_v6.py">
+  <div class="release-top">
+    <div><span class="vmark">V6</span><span class="tag">Learning pipeline</span></div>
+    <span class="era-label">Learning &amp; reasoning</span>
+  </div>
+  <h3>Learning pipeline</h3>
+  <p class="summary">V6 expands how TinyGPT receives information, records it and turns it into reusable local training material.</p>
+  <div class="spec-line"><span>Architecture</span><strong>Same compact baseline · 2,048 BPE slots · context 256</strong><span class="param-pill">506,208 parameters</span></div>
+  <details>
+    <summary>Explore what changed in V6</summary>
+    <div class="detail-body">
+      <h4>What this release added</h4>
+      <ul><li>Adds explicit teaching and learning flows, including structured teach/learn records and clearer acknowledgements.</li><li>Adds ingestion for TXT, JSON, JSONL and CSV material from a local data directory.</li><li>Introduces pending raw-text training records and a manifest/fingerprint-based import path.</li><li>Adds personal-memory and knowledge summaries, correction/disagreement handling and stronger identity-role safeguards.</li><li>Adds integration self-tests and a local generation-latency benchmark.</li></ul>
+      <div class="delta"><b>What moved forward</b><p>The project becomes a persistent learning application with a repeatable data-ingestion and training workflow, not just a chatbot with a fixed prompt.</p></div>
+      <p class="source-line"><b>Archived source:</b> <code>TinyGPT_V6.py</code></p>
+    </div>
+  </details>
+</article>
+
+<article class="release" data-era="Learning &amp; reasoning" data-version="v7" data-search="v7 structured facts v7 adds a more explicit representation of facts and a broader collection of deterministic support functions around the neural model. parses fact statements into structured subject–relation–object records. builds concise entity summaries and bounded recursive location/category reasoning from stored facts. adds more explicit greeting, technical-prompt, novelty and social-response recognition. introduces a dedicated neural poetry path and queued creative-training examples. moves arithmetic evaluation through a constrained ast-based evaluator rather than unrestricted expression execution. tinygpt_v7.py">
+  <div class="release-top">
+    <div><span class="vmark">V7</span><span class="tag">Structured facts</span></div>
+    <span class="era-label">Learning &amp; reasoning</span>
+  </div>
+  <h3>Structured facts</h3>
+  <p class="summary">V7 adds a more explicit representation of facts and a broader collection of deterministic support functions around the neural model.</p>
+  <div class="spec-line"><span>Architecture</span><strong>Same compact baseline · fact graph layer</strong><span class="param-pill">506,208 parameters</span></div>
+  <details>
+    <summary>Explore what changed in V7</summary>
+    <div class="detail-body">
+      <h4>What this release added</h4>
+      <ul><li>Parses fact statements into structured subject–relation–object records.</li><li>Builds concise entity summaries and bounded recursive location/category reasoning from stored facts.</li><li>Adds more explicit greeting, technical-prompt, novelty and social-response recognition.</li><li>Introduces a dedicated neural poetry path and queued creative-training examples.</li><li>Moves arithmetic evaluation through a constrained AST-based evaluator rather than unrestricted expression execution.</li></ul>
+      <div class="delta"><b>What moved forward</b><p>Memory evolves from stored text pairs into structured relationships that can be composed for summaries and bounded inference.</p></div>
+      <p class="source-line"><b>Archived source:</b> <code>TinyGPT_V7.py</code></p>
+    </div>
+  </details>
+</article>
+
+<article class="release" data-era="Learning &amp; reasoning" data-version="v8" data-search="v8 knowledge graph v8 deepens the structured-memory system and adds a direct way to persist an explicit user-provided statement. adds graph indexing and path search for stored relationships. handles reachability and transitive class/property relationships through graph/category closure logic. adds a remember command and payload parser for explicit memory capture. introduces dynamic open-chat fallbacks and more structured entity-rule responses. refines fact parsing, calculation routing and poetry handling. tinygpt_v8.py">
+  <div class="release-top">
+    <div><span class="vmark">V8</span><span class="tag">Knowledge graph</span></div>
+    <span class="era-label">Learning &amp; reasoning</span>
+  </div>
+  <h3>Knowledge graph</h3>
+  <p class="summary">V8 deepens the structured-memory system and adds a direct way to persist an explicit user-provided statement.</p>
+  <div class="spec-line"><span>Architecture</span><strong>Same compact baseline · graph reachability and relation closure</strong><span class="param-pill">506,208 parameters</span></div>
+  <details>
+    <summary>Explore what changed in V8</summary>
+    <div class="detail-body">
+      <h4>What this release added</h4>
+      <ul><li>Adds graph indexing and path search for stored relationships.</li><li>Handles reachability and transitive class/property relationships through graph/category closure logic.</li><li>Adds a remember command and payload parser for explicit memory capture.</li><li>Introduces dynamic open-chat fallbacks and more structured entity-rule responses.</li><li>Refines fact parsing, calculation routing and poetry handling.</li></ul>
+      <div class="delta"><b>What moved forward</b><p>The fact system becomes graph-oriented: relationships can be traversed, while explicit memory capture is exposed as a user-facing action.</p></div>
+      <p class="source-line"><b>Archived source:</b> <code>TinyGPT_V8.py</code></p>
+    </div>
+  </details>
+</article>
+
+<article class="release" data-era="Learning &amp; reasoning" data-version="v9" data-search="v9 long-form generation v9 increases the assistant&#x27;s long-form generation envelope without changing the compact neural dimensions. raises the general generation ceiling to 384 tokens. separates long-form and poetry request detection from ordinary chat routing. expands poetry and long-form generation paths, with context-aware generation and rolling cache behavior. retains the existing retrieval, structured facts, dataset ingestion and learning pipeline. tinygpt_v9.py">
+  <div class="release-top">
+    <div><span class="vmark">V9</span><span class="tag">Long-form generation</span></div>
+    <span class="era-label">Learning &amp; reasoning</span>
+  </div>
+  <h3>Long-form generation</h3>
+  <p class="summary">V9 increases the assistant&#x27;s long-form generation envelope without changing the compact neural dimensions.</p>
+  <div class="spec-line"><span>Architecture</span><strong>Compact model · generation budget raised to 384 tokens</strong><span class="param-pill">506,208 parameters</span></div>
+  <details>
+    <summary>Explore what changed in V9</summary>
+    <div class="detail-body">
+      <h4>What this release added</h4>
+      <ul><li>Raises the general generation ceiling to 384 tokens.</li><li>Separates long-form and poetry request detection from ordinary chat routing.</li><li>Expands poetry and long-form generation paths, with context-aware generation and rolling cache behavior.</li><li>Retains the existing retrieval, structured facts, dataset ingestion and learning pipeline.</li></ul>
+      <div class="delta"><b>What moved forward</b><p>The focus expands from short conversational turns to longer continuous generated responses while preserving the same model size.</p></div>
+      <p class="source-line"><b>Archived source:</b> <code>TinyGPT_V9.py</code></p>
+    </div>
+  </details>
+</article>
+
+<article class="release" data-era="Learning &amp; reasoning" data-version="v10" data-search="v10 language fine-tuning v10 adds a more deliberate corpus fine-tuning and checkpoint-upgrade lifecycle around the original small architecture. adds versioned creative-language and english-fluency training material, with one-time corpus signatures to avoid repeating completed passes. adds usability filtering for training pairs, checkpoint validation and backup-aware upgrade flow. raises the generation budget to 448 tokens and carries forward long-form and poetry handling. adds stronger repetition/readability controls and generation-path tuning. tinygpt_v10.py">
+  <div class="release-top">
+    <div><span class="vmark">V10</span><span class="tag">Language fine-tuning</span></div>
+    <span class="era-label">Learning &amp; reasoning</span>
+  </div>
+  <h3>Language fine-tuning</h3>
+  <p class="summary">V10 adds a more deliberate corpus fine-tuning and checkpoint-upgrade lifecycle around the original small architecture.</p>
+  <div class="spec-line"><span>Architecture</span><strong>Compact model · generation budget 448 · versioned creative corpus</strong><span class="param-pill">506,208 parameters</span></div>
+  <details>
+    <summary>Explore what changed in V10</summary>
+    <div class="detail-body">
+      <h4>What this release added</h4>
+      <ul><li>Adds versioned creative-language and English-fluency training material, with one-time corpus signatures to avoid repeating completed passes.</li><li>Adds usability filtering for training pairs, checkpoint validation and backup-aware upgrade flow.</li><li>Raises the generation budget to 448 tokens and carries forward long-form and poetry handling.</li><li>Adds stronger repetition/readability controls and generation-path tuning.</li></ul>
+      <div class="delta"><b>What moved forward</b><p>The same small transformer is supported by a more systematic, versioned language-training process and safer checkpoint management.</p></div>
+      <p class="source-line"><b>Archived source:</b> <code>TinyGPT_V10.py</code></p>
+    </div>
+  </details>
+</article>
+
+<article class="release" data-era="Capacity &amp; mobile" data-version="v11" data-search="v11 capacity expansion v11 is the first major expansion of the neural architecture, moving beyond the single-block, 96-dimensional baseline. expands embedding width from 96 to 192 and feed-forward width from 256 to 1,024. introduces two transformer blocks and two attention heads. adds head-group normalization so the earlier 96-wide pathway can be carried into the wider two-head layout. adds a v10-to-v11 checkpoint migration path that maps the earlier pathway into the expanded model and initializes additional capacity for later learning. keeps the 256-token block and 2,048-slot bpe vocabulary. tinygpt_v11_capacity.py">
+  <div class="release-top">
+    <div><span class="vmark">V11</span><span class="tag">Capacity expansion</span></div>
+    <span class="era-label">Capacity &amp; mobile</span>
+  </div>
+  <h3>Capacity expansion</h3>
+  <p class="summary">V11 is the first major expansion of the neural architecture, moving beyond the single-block, 96-dimensional baseline.</p>
+  <div class="spec-line"><span>Architecture</span><strong>2 blocks · d=192 · 2 heads · FF=1,024 · context 256 · BPE 2,048</strong><span class="param-pill">1,921,408 parameters</span></div>
+  <details>
+    <summary>Explore what changed in V11</summary>
+    <div class="detail-body">
+      <h4>What this release added</h4>
+      <ul><li>Expands embedding width from 96 to 192 and feed-forward width from 256 to 1,024.</li><li>Introduces two transformer blocks and two attention heads.</li><li>Adds head-group normalization so the earlier 96-wide pathway can be carried into the wider two-head layout.</li><li>Adds a V10-to-V11 checkpoint migration path that maps the earlier pathway into the expanded model and initializes additional capacity for later learning.</li><li>Keeps the 256-token block and 2,048-slot BPE vocabulary.</li></ul>
+      <div class="delta"><b>What moved forward</b><p>Capacity rises to 1,921,408 parameters—about 3.8× the V3–V10 baseline—while the context and vocabulary remain at their earlier limits.</p></div>
+      <p class="source-line"><b>Archived source:</b> <code>TinyGPT_V11_Capacity.py</code></p>
+    </div>
+  </details>
+</article>
+
+<article class="release" data-era="Capacity &amp; mobile" data-version="v12" data-search="v12 balanced training v12 keeps v11&#x27;s tensor dimensions and concentrates on training balance, context use and controlled language-corpus integration. introduces task-sensitive prompt-context sizing, reserving more of the existing 256-token block for analytical and long-form requests. adds overlapping token-window construction for corpus training and validation-loss measurement. adds a validation-aware training pass with rollback protection when the configured loss tolerance is exceeded. builds a balanced set of starter, creative-language, english-fluency and q&amp;a material into the versioned training workflow. maintains versioned checkpoints and migration from earlier compatible models. tinygpt_v12_balanced.py">
+  <div class="release-top">
+    <div><span class="vmark">V12</span><span class="tag">Balanced training</span></div>
+    <span class="era-label">Capacity &amp; mobile</span>
+  </div>
+  <h3>Balanced training</h3>
+  <p class="summary">V12 keeps V11&#x27;s tensor dimensions and concentrates on training balance, context use and controlled language-corpus integration.</p>
+  <div class="spec-line"><span>Architecture</span><strong>Same V11 architecture · dynamic context allocation · validation-aware corpus training</strong><span class="param-pill">1,921,408 parameters</span></div>
+  <details>
+    <summary>Explore what changed in V12</summary>
+    <div class="detail-body">
+      <h4>What this release added</h4>
+      <ul><li>Introduces task-sensitive prompt-context sizing, reserving more of the existing 256-token block for analytical and long-form requests.</li><li>Adds overlapping token-window construction for corpus training and validation-loss measurement.</li><li>Adds a validation-aware training pass with rollback protection when the configured loss tolerance is exceeded.</li><li>Builds a balanced set of starter, creative-language, English-fluency and Q&amp;A material into the versioned training workflow.</li><li>Maintains versioned checkpoints and migration from earlier compatible models.</li></ul>
+      <div class="delta"><b>What moved forward</b><p>Rather than increasing parameter count again, V12 improves how existing capacity is used and how language material is incorporated.</p></div>
+      <p class="source-line"><b>Archived source:</b> <code>TinyGPT_V12_Balanced.py</code></p>
+    </div>
+  </details>
+</article>
+
+<article class="release" data-era="Capacity &amp; mobile" data-version="v13" data-search="v13 mobile performance v13 is a mobile-performance and startup-time release that deliberately preserves v12&#x27;s model dimensions. replaces repeated full-sequence bpe merge scans with a priority-queue encoder while retaining merge ordering and left-to-right non-overlap behavior. reduces first-start training work and the amount of pending training processed per event. streams pending jsonl text through temporary files to bound memory use. uses more of the existing 256-token context for routine, analytical and long-form prompts without extending the hard block limit. adds v12 checkpoint import with source preservation and strict tokenizer/checkpoint signature checks. tinygpt_v13.py · tinygpt_v13_changelog.md">
+  <div class="release-top">
+    <div><span class="vmark">V13</span><span class="tag">Mobile performance</span></div>
+    <span class="era-label">Capacity &amp; mobile</span>
+  </div>
+  <h3>Mobile performance</h3>
+  <p class="summary">V13 is a mobile-performance and startup-time release that deliberately preserves V12&#x27;s model dimensions.</p>
+  <div class="spec-line"><span>Architecture</span><strong>Same V12 architecture · context block 256 · BPE 2,048</strong><span class="param-pill">1,921,408 parameters</span></div>
+  <details>
+    <summary>Explore what changed in V13</summary>
+    <div class="detail-body">
+      <h4>What this release added</h4>
+      <ul><li>Replaces repeated full-sequence BPE merge scans with a priority-queue encoder while retaining merge ordering and left-to-right non-overlap behavior.</li><li>Reduces first-start training work and the amount of pending training processed per event.</li><li>Streams pending JSONL text through temporary files to bound memory use.</li><li>Uses more of the existing 256-token context for routine, analytical and long-form prompts without extending the hard block limit.</li><li>Adds V12 checkpoint import with source preservation and strict tokenizer/checkpoint signature checks.</li></ul>
+      <div class="delta"><b>What moved forward</b><p>The project shifts toward practical mobile execution: less startup work, lower transient memory pressure and more efficient tokenization, with no increase in model size.</p></div>
+      <p class="source-line"><b>Archived source:</b> <code>TinyGPT_V13.py · TinyGPT_V13_CHANGELOG.md</code></p>
+    </div>
+  </details>
+</article>
+
+<article class="release" data-era="Capacity &amp; mobile" data-version="v13.1" data-search="v13.1 project-path compatibility v13.1 focuses on locating the project&#x27;s data consistently when the script&#x27;s launch directory differs from its saved project folder. improves project-folder and memory-path resolution independently of the current working directory. preserves existing training, tokenizer and checkpoint formats. keeps the v13 mobile-oriented architecture and performance choices. tinygpt_v13_1_memoryfix.py">
+  <div class="release-top">
+    <div><span class="vmark">V13.1</span><span class="tag">Project-path compatibility</span></div>
+    <span class="era-label">Capacity &amp; mobile</span>
+  </div>
+  <h3>Project-path compatibility</h3>
+  <p class="summary">V13.1 focuses on locating the project&#x27;s data consistently when the script&#x27;s launch directory differs from its saved project folder.</p>
+  <div class="spec-line"><span>Architecture</span><strong>Same V13 architecture · storage-path discovery refinement</strong><span class="param-pill">1,921,408 parameters</span></div>
+  <details>
+    <summary>Explore what changed in V13.1</summary>
+    <div class="detail-body">
+      <h4>What this release added</h4>
+      <ul><li>Improves project-folder and memory-path resolution independently of the current working directory.</li><li>Preserves existing training, tokenizer and checkpoint formats.</li><li>Keeps the V13 mobile-oriented architecture and performance choices.</li></ul>
+      <div class="delta"><b>What moved forward</b><p>The improvement is operational: the model&#x27;s local data is easier to find when the app is launched from a different folder.</p></div>
+      <p class="source-line"><b>Archived source:</b> <code>TinyGPT_V13_1_MemoryFix.py</code></p>
+    </div>
+  </details>
+</article>
+
+<article class="release" data-era="Capacity &amp; mobile" data-version="v13.2" data-search="v13.2 android memory storage v13.2 extends the path work into android shared storage and multi-file memory discovery. discovers the project folder and relevant android shared-storage locations. finds the primary knowledge file and numbered split knowledge files, reads legacy stores and maintains a designated write target. adds a memory-doctor diagnostic path to list discovered memory stores and test retrieval. adds duplicate-aware storage handling and a v12-to-v13.2 checkpoint import path that preserves the original source. carries forward tokenizer parity tests, bounded startup/training behavior and mobile memory handling. tinygpt_v13_2_memorystoragefix.py · tinygpt_v12_vs_v13_2_complete_comparison.md">
+  <div class="release-top">
+    <div><span class="vmark">V13.2</span><span class="tag">Android memory storage</span></div>
+    <span class="era-label">Capacity &amp; mobile</span>
+  </div>
+  <h3>Android memory storage</h3>
+  <p class="summary">V13.2 extends the path work into Android shared storage and multi-file memory discovery.</p>
+  <div class="spec-line"><span>Architecture</span><strong>Same V13 architecture · primary plus numbered memory stores</strong><span class="param-pill">1,921,408 parameters</span></div>
+  <details>
+    <summary>Explore what changed in V13.2</summary>
+    <div class="detail-body">
+      <h4>What this release added</h4>
+      <ul><li>Discovers the project folder and relevant Android shared-storage locations.</li><li>Finds the primary knowledge file and numbered split knowledge files, reads legacy stores and maintains a designated write target.</li><li>Adds a memory-doctor diagnostic path to list discovered memory stores and test retrieval.</li><li>Adds duplicate-aware storage handling and a V12-to-V13.2 checkpoint import path that preserves the original source.</li><li>Carries forward tokenizer parity tests, bounded startup/training behavior and mobile memory handling.</li></ul>
+      <div class="delta"><b>What moved forward</b><p>Persistent memory is treated as a storage system with discovery, split-file support and diagnostics, rather than a single assumed file beside the script.</p></div>
+      <p class="source-line"><b>Archived source:</b> <code>TinyGPT_V13_2_MemoryStorageFix.py · TinyGPT_V12_vs_V13_2_Complete_Comparison.md</code></p>
+    </div>
+  </details>
+</article>
+
+<article class="release" data-era="Expanded transformer" data-version="v14" data-search="v14 six-block expansion v14 is the largest architectural expansion in the archived tinygpt lineage. expands from two to six transformer blocks, embedding width from 192 to 256 and feed-forward width from 1,024 to 1,536. extends the model block from 256 to 384 tokens and the bpe vocabulary capacity from 2,048 to 4,096. preserves the legacy bpe token-id range as a prefix and adds new token slots without overwriting the old tokenizer. restores full-coverage bootstrap/corpus training and retains the v13.2 android memory resolver. adds a larger-context generation policy, kv-cached output and word-boundary streaming, plus migration paths from v10–v13. tinygpt_v14_expanded.py · tinygpt_v14_expanded_changelog.md">
+  <div class="release-top">
+    <div><span class="vmark">V14</span><span class="tag">Six-block expansion</span></div>
+    <span class="era-label">Expanded transformer</span>
+  </div>
+  <h3>Six-block expansion</h3>
+  <p class="summary">V14 is the largest architectural expansion in the archived TinyGPT lineage.</p>
+  <div class="spec-line"><span>Architecture</span><strong>6 blocks · d=256 · 2 heads · FF=1,536 · context 384 · BPE 4,096</strong><span class="param-pill">8,501,760 parameters</span></div>
+  <details>
+    <summary>Explore what changed in V14</summary>
+    <div class="detail-body">
+      <h4>What this release added</h4>
+      <ul><li>Expands from two to six transformer blocks, embedding width from 192 to 256 and feed-forward width from 1,024 to 1,536.</li><li>Extends the model block from 256 to 384 tokens and the BPE vocabulary capacity from 2,048 to 4,096.</li><li>Preserves the legacy BPE token-ID range as a prefix and adds new token slots without overwriting the old tokenizer.</li><li>Restores full-coverage bootstrap/corpus training and retains the V13.2 Android memory resolver.</li><li>Adds a larger-context generation policy, KV-cached output and word-boundary streaming, plus migration paths from V10–V13.</li></ul>
+      <div class="delta"><b>What moved forward</b><p>The model grows from 1.92M to 8.50M parameters—approximately 4.4× the V12/V13 size—and increases depth, width, context and vocabulary capacity together.</p></div>
+      <p class="source-line"><b>Archived source:</b> <code>TinyGPT_V14_Expanded.py · TinyGPT_V14_Expanded_CHANGELOG.md</code></p>
+    </div>
+  </details>
+</article>
+
+<article class="release" data-era="Expanded transformer" data-version="v14.1" data-search="v14.1 language integrity v14.1 retains the six-block v14 model and adds a stricter response-integrity layer around generated language. adds checks for repeated characters, loops, repeated words/phrases, broken subword fragments and punctuation noise. uses a response-validation gate before displaying a completed generated answer. adds hard generation limits of 256 tokens and 15 seconds in the language integrity configuration. keeps uncommon technical vocabulary and acronyms within the intended allowed-language path. carries forward the v14 tokenizer, storage resolver and checkpoint family. tinygpt_v14_1_languageintegrity.py">
+  <div class="release-top">
+    <div><span class="vmark">V14.1</span><span class="tag">Language integrity</span></div>
+    <span class="era-label">Expanded transformer</span>
+  </div>
+  <h3>Language integrity</h3>
+  <p class="summary">V14.1 retains the six-block V14 model and adds a stricter response-integrity layer around generated language.</p>
+  <div class="spec-line"><span>Architecture</span><strong>Same V14 architecture · bounded generation and response validation</strong><span class="param-pill">8,501,760 parameters</span></div>
+  <details>
+    <summary>Explore what changed in V14.1</summary>
+    <div class="detail-body">
+      <h4>What this release added</h4>
+      <ul><li>Adds checks for repeated characters, loops, repeated words/phrases, broken subword fragments and punctuation noise.</li><li>Uses a response-validation gate before displaying a completed generated answer.</li><li>Adds hard generation limits of 256 tokens and 15 seconds in the Language Integrity configuration.</li><li>Keeps uncommon technical vocabulary and acronyms within the intended allowed-language path.</li><li>Carries forward the V14 tokenizer, storage resolver and checkpoint family.</li></ul>
+      <div class="delta"><b>What moved forward</b><p>The emphasis moves from increasing the model&#x27;s capacity to improving the readability and bounded delivery of its outputs.</p></div>
+      <p class="source-line"><b>Archived source:</b> <code>TinyGPT_V14_1_LanguageIntegrity.py</code></p>
+    </div>
+  </details>
+</article>
+
+<article class="release" data-era="Adaptive chat" data-version="v15" data-search="v15 architecture redesign v15 keeps the expanded six-block scale but changes the internal design and the rules for learning from conversation. replaces learned positional embeddings with rotary position embeddings (rope). uses rmsnorm and ties the token embedding matrix to the output projection, reducing the unique parameter count to 7,358,208. introduces an adaptive chat application with a tkinter interface and terminal fallback. separates current-session personalization from explicit durable learning through teach and remember commands. adds prompt analysis, relevance-filtered local retrieval, controlled generation and explicit stop/end controls. starts with legacy-trained vocabulary ids active while the expanded token range is prepared for its own training stage. tinygpt_v15_adaptivechat.py · tinygpt_v15_readme.txt">
+  <div class="release-top">
+    <div><span class="vmark">V15</span><span class="tag">Architecture redesign</span></div>
+    <span class="era-label">Adaptive chat</span>
+  </div>
+  <h3>Architecture redesign</h3>
+  <p class="summary">V15 keeps the expanded six-block scale but changes the internal design and the rules for learning from conversation.</p>
+  <div class="spec-line"><span>Architecture</span><strong>6 blocks · d=256 · 2 heads · FF=1,536 · context 384 · BPE capacity 4,096</strong><span class="param-pill">7,358,208 parameters</span></div>
+  <details>
+    <summary>Explore what changed in V15</summary>
+    <div class="detail-body">
+      <h4>What this release added</h4>
+      <ul><li>Replaces learned positional embeddings with Rotary Position Embeddings (RoPE).</li><li>Uses RMSNorm and ties the token embedding matrix to the output projection, reducing the unique parameter count to 7,358,208.</li><li>Introduces an adaptive chat application with a Tkinter interface and terminal fallback.</li><li>Separates current-session personalization from explicit durable learning through teach and remember commands.</li><li>Adds prompt analysis, relevance-filtered local retrieval, controlled generation and explicit stop/end controls.</li><li>Starts with legacy-trained vocabulary IDs active while the expanded token range is prepared for its own training stage.</li></ul>
+      <div class="delta"><b>What moved forward</b><p>V15 is an architectural redesign rather than another width/depth increase: it retains the six-block dimensions, changes positional/normalization/embedding strategy and makes persistent learning more explicit.</p></div>
+      <p class="source-line"><b>Archived source:</b> <code>TinyGPT_V15_AdaptiveChat.py · TinyGPT_V15_README.txt</code></p>
+    </div>
+  </details>
+</article>
+
+<article class="release" data-era="Adaptive chat" data-version="v15.4" data-search="v15.4 mobile chat experience the v15.4 line develops the adaptive-chat application layer around the same core model. refines mobile readability, touch-oriented controls and responsive chat presentation. continues the tkinter interface with terminal fallback where the gui is unavailable. carries forward explicit learning controls, local knowledge retrieval and safer generation behavior. adds training-material and conversation workflow refinements documented in the v15.4 archive files. tinygpt_v15_4_material_chat.py · tinygpt_v15_4_alpaca_training.py">
+  <div class="release-top">
+    <div><span class="vmark">V15.4</span><span class="tag">Mobile chat experience</span></div>
+    <span class="era-label">Adaptive chat</span>
+  </div>
+  <h3>Mobile chat experience</h3>
+  <p class="summary">The V15.4 line develops the adaptive-chat application layer around the same core model.</p>
+  <div class="spec-line"><span>Architecture</span><strong>Same V15 architecture · GUI and response presentation refinement</strong><span class="param-pill">7,358,208 parameters</span></div>
+  <details>
+    <summary>Explore what changed in V15.4</summary>
+    <div class="detail-body">
+      <h4>What this release added</h4>
+      <ul><li>Refines mobile readability, touch-oriented controls and responsive chat presentation.</li><li>Continues the Tkinter interface with terminal fallback where the GUI is unavailable.</li><li>Carries forward explicit learning controls, local knowledge retrieval and safer generation behavior.</li><li>Adds training-material and conversation workflow refinements documented in the V15.4 archive files.</li></ul>
+      <div class="delta"><b>What moved forward</b><p>The work is concentrated on making the existing adaptive model easier to use on a mobile device, rather than changing its transformer scale.</p></div>
+      <p class="source-line"><b>Archived source:</b> <code>TinyGPT_V15_4_Material_Chat.py · TinyGPT_V15_4_Alpaca_Training.py</code></p>
+    </div>
+  </details>
+</article>
+
+<article class="release" data-era="Adaptive chat" data-version="v15.5" data-search="v15.5 prompt-aware relevance v15.5 develops a richer response-orchestration layer around the v15 neural model. separates instruction intent, output format, question form and topic during prompt analysis. adds multipart-question and writing-request recognition, including output-form handling. builds bm25-style local knowledge indexing and filters retrieved candidates for prompt relevance. adds symbolic-math routing from a constrained expression representation. adds explicit session personalization and controlled streaming for generated responses. calcupress_ai_v15_5.py">
+  <div class="release-top">
+    <div><span class="vmark">V15.5</span><span class="tag">Prompt-aware relevance</span></div>
+    <span class="era-label">Adaptive chat</span>
+  </div>
+  <h3>Prompt-aware relevance</h3>
+  <p class="summary">V15.5 develops a richer response-orchestration layer around the V15 neural model.</p>
+  <div class="spec-line"><span>Architecture</span><strong>Same V15 architecture · intent, retrieval and output-format pipeline</strong><span class="param-pill">7,358,208 parameters</span></div>
+  <details>
+    <summary>Explore what changed in V15.5</summary>
+    <div class="detail-body">
+      <h4>What this release added</h4>
+      <ul><li>Separates instruction intent, output format, question form and topic during prompt analysis.</li><li>Adds multipart-question and writing-request recognition, including output-form handling.</li><li>Builds BM25-style local knowledge indexing and filters retrieved candidates for prompt relevance.</li><li>Adds symbolic-math routing from a constrained expression representation.</li><li>Adds explicit session personalization and controlled streaming for generated responses.</li></ul>
+      <div class="delta"><b>What moved forward</b><p>The application becomes more deliberate about what the user is asking, which stored information is relevant and what response form should be produced.</p></div>
+      <p class="source-line"><b>Archived source:</b> <code>CalcuPress_AI_V15_5.py</code></p>
+    </div>
+  </details>
+</article>
+
+<article class="release" data-era="Adaptive chat" data-version="v15.5.1" data-search="v15.5.1 generation controls v15.5.1 extends generation controls and tightens application-data path selection. adds explicit no-repeat n-gram token banning to generation sampling. adds a dedicated application-data path resolver so local memory and project files are found more consistently. refines the cosine learning-rate schedule and associated training/retraining flow. extends focused regression coverage around generation and the mobile interface. calcupress_ai_v15_5_1.py">
+  <div class="release-top">
+    <div><span class="vmark">V15.5.1</span><span class="tag">Generation controls</span></div>
+    <span class="era-label">Adaptive chat</span>
+  </div>
+  <h3>Generation controls</h3>
+  <p class="summary">V15.5.1 extends generation controls and tightens application-data path selection.</p>
+  <div class="spec-line"><span>Architecture</span><strong>Same V15 architecture · anti-repetition and data-path refinement</strong><span class="param-pill">7,358,208 parameters</span></div>
+  <details>
+    <summary>Explore what changed in V15.5.1</summary>
+    <div class="detail-body">
+      <h4>What this release added</h4>
+      <ul><li>Adds explicit no-repeat n-gram token banning to generation sampling.</li><li>Adds a dedicated application-data path resolver so local memory and project files are found more consistently.</li><li>Refines the cosine learning-rate schedule and associated training/retraining flow.</li><li>Extends focused regression coverage around generation and the mobile interface.</li></ul>
+      <div class="delta"><b>What moved forward</b><p>The improvements target repeated-text control and the reliability of locating the app&#x27;s persistent data.</p></div>
+      <p class="source-line"><b>Archived source:</b> <code>CalcuPress_AI_V15_5_1.py</code></p>
+    </div>
+  </details>
+</article>
+
+<article class="release" data-era="Adaptive chat" data-version="v15.5.2" data-search="v15.5.2 atomic memory writes v15.5.2 strengthens the persistence layer for examples, teaching records and facts. adds atomic jsonl writing and normalized record-reading helpers. adds prompt-record upsert behavior and handling for single-valued facts. refines knowledge/example loading and trained-state updates across the memory and training files. adds synchronization around retrieval and message processing so saved records are updated as complete units. calcupress_ai_v15_5_2.py">
+  <div class="release-top">
+    <div><span class="vmark">V15.5.2</span><span class="tag">Atomic memory writes</span></div>
+    <span class="era-label">Adaptive chat</span>
+  </div>
+  <h3>Atomic memory writes</h3>
+  <p class="summary">V15.5.2 strengthens the persistence layer for examples, teaching records and facts.</p>
+  <div class="spec-line"><span>Architecture</span><strong>Same V15 architecture · lock-aware JSONL record updates</strong><span class="param-pill">7,358,208 parameters</span></div>
+  <details>
+    <summary>Explore what changed in V15.5.2</summary>
+    <div class="detail-body">
+      <h4>What this release added</h4>
+      <ul><li>Adds atomic JSONL writing and normalized record-reading helpers.</li><li>Adds prompt-record upsert behavior and handling for single-valued facts.</li><li>Refines knowledge/example loading and trained-state updates across the memory and training files.</li><li>Adds synchronization around retrieval and message processing so saved records are updated as complete units.</li></ul>
+      <div class="delta"><b>What moved forward</b><p>Persistent memory and learning records receive a more structured update path, reducing partial-write and duplicate/update ambiguity.</p></div>
+      <p class="source-line"><b>Archived source:</b> <code>CalcuPress_AI_V15_5_2.py</code></p>
+    </div>
+  </details>
+</article>
+
+<article class="release" data-era="Adaptive chat" data-version="v15.5.3" data-search="v15.5.3 end-to-end reliability v15.5.3 consolidates memory, training and generation reliability in the adaptive-chat line. refines teach/remember parsing and the message-processing path that connects user input, storage, retrieval and neural output. improves save-and-train sequencing for explicit learning records. adds safeguards for streamed output: provisional text can be reset when post-generation validation or clipping changes the final answer. preserves the existing six-block architecture and generation controls while expanding focused regressions. calcupress_ai_v15_5_3.py">
+  <div class="release-top">
+    <div><span class="vmark">V15.5.3</span><span class="tag">End-to-end reliability</span></div>
+    <span class="era-label">Adaptive chat</span>
+  </div>
+  <h3>End-to-end reliability</h3>
+  <p class="summary">V15.5.3 consolidates memory, training and generation reliability in the adaptive-chat line.</p>
+  <div class="spec-line"><span>Architecture</span><strong>Same V15 architecture · bounded streaming and message-state handling</strong><span class="param-pill">7,358,208 parameters</span></div>
+  <details>
+    <summary>Explore what changed in V15.5.3</summary>
+    <div class="detail-body">
+      <h4>What this release added</h4>
+      <ul><li>Refines teach/remember parsing and the message-processing path that connects user input, storage, retrieval and neural output.</li><li>Improves save-and-train sequencing for explicit learning records.</li><li>Adds safeguards for streamed output: provisional text can be reset when post-generation validation or clipping changes the final answer.</li><li>Preserves the existing six-block architecture and generation controls while expanding focused regressions.</li></ul>
+      <div class="delta"><b>What moved forward</b><p>The main unit of work becomes the complete interaction lifecycle: capture, persist, train, retrieve, generate, validate and present.</p></div>
+      <p class="source-line"><b>Archived source:</b> <code>CalcuPress_AI_V15_5_3.py</code></p>
+    </div>
+  </details>
+</article>
+
+<article class="release" data-era="Adaptive chat" data-version="v15.5.6" data-search="v15.5.6 cpu inference optimization v15.5.6 is the final archived source in the supplied zip and concentrates on cpu decode efficiency, allocation control and interaction-state reliability. reworks bpe merge learning to update adjacent-pair counts incrementally while preserving the earlier merge priority and left-to-right overlap behavior. fuses q/k/v projections for prompt prefill and incremental decoding; adds vectorized attention paths and avoids unnecessary final-pass work. limits logits work to candidate token ids where appropriate and uses reusable scratch buffers in adam updates. reuses optimized gelu calculations while retaining numerical-equivalence regression tests. coordinates checkpoint saving and optimizer updates through a shared lock for coherent saved states. extends regression coverage for bpe equivalence, reasoning branches, answer termination masks, cosine schedule floor, zero-gradient adam behavior, direct teaching, session-fact supersession, streaming rollback and cpu/allocation optimizations. calcupress_ai_v15_5_6.py">
+  <div class="release-top">
+    <div><span class="vmark">V15.5.6</span><span class="tag">CPU inference optimization</span></div>
+    <span class="era-label">Adaptive chat</span>
+  </div>
+  <h3>CPU inference optimization</h3>
+  <p class="summary">V15.5.6 is the final archived source in the supplied ZIP and concentrates on CPU decode efficiency, allocation control and interaction-state reliability.</p>
+  <div class="spec-line"><span>Architecture</span><strong>Same V15 architecture · fused QKV · vectorized attention · incremental BPE</strong><span class="param-pill">7,358,208 parameters</span></div>
+  <details>
+    <summary>Explore what changed in V15.5.6</summary>
+    <div class="detail-body">
+      <h4>What this release added</h4>
+      <ul><li>Reworks BPE merge learning to update adjacent-pair counts incrementally while preserving the earlier merge priority and left-to-right overlap behavior.</li><li>Fuses Q/K/V projections for prompt prefill and incremental decoding; adds vectorized attention paths and avoids unnecessary final-pass work.</li><li>Limits logits work to candidate token IDs where appropriate and uses reusable scratch buffers in Adam updates.</li><li>Reuses optimized GELU calculations while retaining numerical-equivalence regression tests.</li><li>Coordinates checkpoint saving and optimizer updates through a shared lock for coherent saved states.</li><li>Extends regression coverage for BPE equivalence, reasoning branches, answer termination masks, cosine schedule floor, zero-gradient Adam behavior, direct teaching, session-fact supersession, streaming rollback and CPU/allocation optimizations.</li></ul>
+      <div class="delta"><b>What moved forward</b><p>The last archived release focuses on making the established V15.5 behavior more efficient and coherent under local CPU execution, without changing the model&#x27;s six-block scale or parameter count.</p></div>
+      <p class="source-line"><b>Archived source:</b> <code>CalcuPress_AI_V15_5_6.py</code></p>
+    </div>
+  </details>
+</article></div>
+<div class="empty" id="empty">No matching release. Try a different version or search term.</div>
+</section>
+
+<section id="systems">
+<div class="section-head"><div><h2>04 · Technical systems across the lineage</h2><p class="sub">The model architecture was only one part of the project. The evolution also covered tokenization, learning, persistent memory, inference and the chat interface.</p></div></div>
+<div class="feature-grid">
+<div class="feature"><h3>Tokenizer · Byte-level BPE</h3><p>The early family uses UTF-8 byte fallback and BPE merges. V13 replaces repeated merge scans with a priority queue. V14 extends vocabulary capacity while preserving the legacy token-ID prefix. V15.5.6 adds incremental merge-count updates while retaining prior ordering behavior.</p></div>
+<div class="feature"><h3>Training · Manual NumPy pipeline</h3><p>The neural core uses explicit forward/backward computations, cross-entropy and Adam. Later releases add corpus signatures, controlled one-time fine-tuning, training windows, validation-loss checks, backup-aware migrations and smaller mobile-friendly batches.</p></div>
+<div class="feature"><h3>Knowledge · Retrieval and reasoning</h3><p>Stored Q&A and user facts become relevance-ranked context, then structured subject–relation–object records and graph paths. Later releases add BM25-style retrieval, candidate filtering and prompt-aware knowledge selection.</p></div>
+<div class="feature"><h3>Persistent memory · Local files</h3><p>Training examples, facts, tokenizer data, personality and checkpoints are kept locally. V13.1/V13.2 improve folder discovery, Android shared-storage support, numbered knowledge stores, diagnostics and safe migration.</p></div>
+<div class="feature"><h3>Generation · Context and decoding</h3><p>Generation grows from short conversational output to long-form and poetry budgets, KV-cached decoding, top-k/top-p and repetition controls, cancellation, bounded output and provisional streaming that can be rolled back after validation.</p></div>
+<div class="feature"><h3>Application · From terminal to chat UI</h3><p>The early application is terminal-first. Later versions add a responsive Tkinter interface, terminal fallback, explicit teach/remember controls, session personalization, stop/end behavior and mobile readability/touch refinements.</p></div>
+</div>
+</section>
+
+<section id="glossary">
+<div class="section-head"><div><h2>05 · Technical glossary</h2><p class="sub">Key terms used in the version notes.</p></div></div>
+<div class="glossary">
+<div class="term"><b>BPE · Byte Pair Encoding</b><span>A subword tokenizer that begins from UTF-8 bytes and learns frequent adjacent-token merges.</span></div>
+<div class="term"><b>Causal self-attention</b><span>An attention mechanism in which each token can use earlier context but not future tokens.</span></div>
+<div class="term"><b>Adam / AdamW-style update</b><span>An optimizer that tracks first and second gradient moments; later versions add weight decay, clipping and schedule controls.</span></div>
+<div class="term"><b>KV cache</b><span>Saved key/value projections reused during autoregressive decoding to avoid recomputing the full prior context for every token.</span></div>
+<div class="term"><b>RoPE</b><span>Rotary Position Embeddings: positional information is applied by rotating query/key features rather than adding a learned position table.</span></div>
+<div class="term"><b>RMSNorm</b><span>A normalization method based on feature RMS magnitude, used in the V15 architecture line.</span></div>
+<div class="term"><b>Tied embeddings</b><span>The same token-embedding matrix is shared by the input lookup and output vocabulary projection.</span></div>
+<div class="term"><b>BM25</b><span>A term-weighted retrieval ranking method used to help select locally stored knowledge relevant to a prompt.</span></div>
+<div class="term"><b>JSONL</b><span>Newline-delimited JSON records, used for examples, knowledge, facts and pending training material.</span></div>
+<div class="term"><b>Atomic save</b><span>Write a complete temporary file and replace the target only after the new file is ready.</span></div>
+</div>
+</section>
+
+<section id="archive">
+<div class="section-head"><div><h2>06 · Archive inventory and continuity</h2><p class="sub">The report is intended to remain usable without access to this ChatGPT account. The source filenames below identify the archived code and supporting documents.</p></div></div>
+<div class="panel">
+<div class="archive-columns">
+<div><h3 style="margin-top:0">Supplied ZIP · 17 Python source files</h3><ul><li><code>TinyGPT_Chatbot_v3.py</code></li><li><code>TinyGPT_Chatbot_v4.py</code></li><li><code>TinyGPT_v5_creative.py</code></li><li><code>TinyGPT_V6.py</code></li><li><code>TinyGPT_V7.py</code></li><li><code>TinyGPT_V8.py</code></li><li><code>TinyGPT_V9.py</code></li><li><code>TinyGPT_V10.py</code></li><li><code>TinyGPT_V11_Capacity.py</code></li><li><code>TinyGPT_V12_Balanced.py</code></li><li><code>TinyGPT_V13_2_MemoryStorageFix.py</code></li><li><code>TinyGPT_V14_Expanded.py</code></li><li><code>CalcuPress_AI_V15_5.py</code></li><li><code>CalcuPress_AI_V15_5_1.py</code></li><li><code>CalcuPress_AI_V15_5_2.py</code></li><li><code>CalcuPress_AI_V15_5_3.py</code></li><li><code>CalcuPress_AI_V15_5_6.py</code></li></ul></div>
+<div><h3 style="margin-top:0">Library supplements consulted</h3><ul><li>TinyGPT_V13.py and TinyGPT_V13_CHANGELOG.md</li><li>TinyGPT_V13_1_MemoryFix.py</li><li>TinyGPT_V12_vs_V13_2_Complete_Comparison.md</li><li>TinyGPT_V14_1_LanguageIntegrity.py</li><li>TinyGPT_V14_Expanded_CHANGELOG.md</li><li>TinyGPT_V15_AdaptiveChat.py and TinyGPT_V15_README.txt</li><li>TinyGPT_V15_4_Material_Chat.py</li><li>TinyGPT_V15_4_Alpaca_Training.py</li></ul><p class="sub" style="margin-top:14px">The Library supplements provide the intermediate V13.0, V13.1, V14.1, V15.0 and V15.4 milestones that sit between the main source files in the supplied ZIP.</p></div>
+</div>
+</div>
+<div class="panel" style="margin-top:15px">
+<h3 style="margin-top:0">Archive preservation notes</h3>
+<ul class="sub" style="padding-left:20px">
+<li>The supplied ZIP is the primary source bundle for the 17 listed code files.</li>
+<li>Version notes in this report are organized by each release's change relative to its predecessor; shared capabilities are described once in the technical-systems section to avoid repeating the same feature list on every card.</li>
+<li>Intermediate versions represented by Library material are included as separate milestones where their source or release documentation is available.</li>
+<li>The late source filenames use the CalcuPress AI naming convention while remaining part of the TinyGPT model lineage.</li>
+<li>The report is self-contained: all styling, interactive filtering and visuals are embedded locally; no network connection or external script is required.</li>
+</ul>
+</div>
+</section>
+
+<section id="closing">
+<div class="final">
+<div class="kicker">Final archived release · V15.5.6</div>
+<h2>REST IN PEACE, TINYGPT.</h2>
+<p>From a compact NumPy neural model to an adaptive local chat system, the project leaves behind a complete record of experimentation, architecture, training, memory, retrieval and mobile engineering. Its development is closed; its history is preserved.</p>
+<p><b>Built through curiosity. Advanced through persistence. Preserved as an archive.</b></p>
+<span class="endlabel">END OF LIFE · FINAL RELEASE ARCHIVED</span>
+</div>
+</section>
+</main>
+<footer><div class="wrap">TinyGPT Technical Evolution Archive · Prepared 18 December 2026 · Self-contained offline HTML report.</div></footer>
+<script>
+(function(){
+ const search=document.getElementById('search');
+ const era=document.getElementById('eraFilter');
+ const cards=Array.from(document.querySelectorAll('.release'));
+ const empty=document.getElementById('empty');
+ function filter(){
+   const q=(search.value||'').trim().toLowerCase();
+   const e=era.value;
+   let shown=0;
+   cards.forEach(card=>{
+     const matchText=!q||card.dataset.search.includes(q);
+     const matchEra=!e||card.dataset.era===e;
+     const visible=matchText&&matchEra;
+     card.style.display=visible?'':'none';
+     if(visible)shown++;
+   });
+   empty.style.display=shown?'none':'block';
+ }
+ search.addEventListener('input',filter);
+ era.addEventListener('change',filter);
+ document.getElementById('expandAll').addEventListener('click',()=>cards.forEach(c=>{if(c.style.display!=='none')c.querySelector('details').open=true;}));
+ document.getElementById('collapseAll').addEventListener('click',()=>cards.forEach(c=>c.querySelector('details').open=false));
+ document.getElementById('printBtn').addEventListener('click',()=>window.print());
+})();
+</script>
+</body>
+</html>
