@@ -1,7 +1,6 @@
 # 🤖 [CalcuPress-AI-evolution-archive](https://divyanshkatiyar.github.io/CalcuPress-AI-evolution-archive/)
 
-[![Status](https://img.shields.io/badge/Status-End%20of%20Life-red)](#end-of-life-notice)
-[![Range](https://img.shields.io/badge/Range-Evolution-blue)](#evolution-at-a-glance)
+![Status](https://img.shields.io/badge/Status-Evolving-1260DA?style=flat)
 [![Peak Parameters](https://img.shields.io/badge/Peak%20Parameters-Checkpoints-brightgreen)](#architecture-checkpoints)
 [![Final Parameters](https://img.shields.io/badge/Final%20Parameters-Checkpoints-informational)](#architecture-checkpoints)
 [![PWA Ready](https://img.shields.io/badge/PWA-Ready-success)](#offline-pwa-archive)
@@ -96,9 +95,9 @@ This repository hosts the interactive **TinyGPT Evolution Report** (`index.html`
 
 ---
 
-## End-of-Life Notice
+## Temporary Discontinuation Notice
 
-> **REST IN PEACE, TINYGPT.**  
-> From a compact NumPy neural model to an adaptive local chat system, the project leaves behind a complete record of experimentation, architecture, training, memory, retrieval, and mobile engineering. Development is closed; its history is preserved.
+> **COME BACK SOON, TINYGPT.**  
+> From a compact NumPy neural model to an adaptive local chat system, the project leaves behind a complete record of experimentation, architecture, training, memory, retrieval, and mobile engineering. Development is temporarily closed; its history is preserved.
 
 *Archive compiled 18 December 2026.*
