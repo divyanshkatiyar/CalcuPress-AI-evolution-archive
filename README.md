@@ -1,4 +1,4 @@
-# 🤖 [CalcuPress-AI-evolution-archive](https://divyanshkatiyar.github.io/CalcuPress-AI-evolution-archive/) (V3 → V15.5.6)
+# 🤖 [CalcuPress-AI-evolution-archive](https://divyanshkatiyar.github.io/CalcuPress-AI-evolution-archive/)
 
 [![Status](https://img.shields.io/badge/Status-End%20of%20Life-red)](#end-of-life-notice)
 [![Range](https://img.shields.io/badge/Range-Evolution-blue)](#evolution-at-a-glance)
