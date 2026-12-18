@@ -1,10 +1,12 @@
 # 🤖 [CalcuPress-AI-evolution-archive](https://divyanshkatiyar.github.io/CalcuPress-AI-evolution-archive/) (V3 → V15.5.6)
 
-[![Status](https://shields.io)](#end-of-life-notice)
-[![Range](https://shields.io)](#evolution-at-a-glance)
-[![Peak Parameters](https://shields.io)](#architecture-checkpoints)
-[![Final Parameters](https://shields.io)](#architecture-checkpoints)
-[![PWA Ready](https://shields.io)](#offline-pwa-archive)
+<p>
+  <a href="#end-of-life-notice"><img src="https://shields.io" alt="Status"></a>
+  <a href="#evolution-at-a-glance"><img src="https://shields.io" alt="Range"></a>
+  <a href="#architecture-checkpoints"><img src="https://shields.io" alt="Peak Parameters"></a>
+  <a href="#architecture-checkpoints"><img src="https://shields.io" alt="Final Parameters"></a>
+  <a href="#offline-pwa-archive"><img src="https://shields.io" alt="PWA Ready"></a>
+</p>
 
 > **A version-by-version technical record of TinyGPT, TinyML, and the later CalcuPress AI application line** — tracing the continuous evolution from a compact NumPy neural-chat foundation to the final archived **V15.5.6** implementation.
 
