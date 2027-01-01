@@ -73,9 +73,6 @@ Rather than scaling down the network, **V15** retains the full six-block archite
 | **Expanded Transformer** | `TinyGPT_V14_Expanded.py` |
 | **Adaptive Chat (`CalcuPress AI`)** | `CalcuPress_AI_V15_5.py`, `CalcuPress_AI_V15_5_1.py`, `CalcuPress_AI_V15_5_2.py`, `CalcuPress_AI_V15_5_3.py`, `CalcuPress_AI_V15_5_6.py` |
 
-### Supplementary Milestone Documentation
-Intermediate milestones documented in the report include `TinyGPT_V13.py` (+ changelog), `TinyGPT_V13_1_MemoryFix.py`, `TinyGPT_V12_vs_V13_2_Complete_Comparison.md`, `TinyGPT_V14_1_LanguageIntegrity.py`, `TinyGPT_V15_AdaptiveChat.py` (+ README), `TinyGPT_V15_4_Material_Chat.py`, and `TinyGPT_V15_4_Alpaca_Training.py`.
-
 ---
 
 ## Offline PWA Archive
